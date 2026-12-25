@@ -220,7 +220,7 @@ Full history: [commits](https://github.com/mdjubairbokht/pharmacy-qa-automation/
 
 - [x] Refill workflow covered in UI, API and database tests
 - [ ] Cross-browser UI runs in CI (Firefox alongside Chrome)
-- [ ] Dependabot for weekly dependency updates
+- [ ] Dependabot for weekly dependency updates 
 - [ ] More API edge cases (refill after cancel, invalid payment method, unknown NDC ledger)
 - [ ] Accessibility checks (axe-core) in the UI suite
 - [ ] Lightweight API performance test (k6)
