@@ -27,7 +27,7 @@
 | Unit | JUnit 5 (dev-owned, `pharmacy-app`) | State-machine rules | 2 (11 parameterised cases) |
 | API | REST Assured, JSON Schema, data-driven TestNG | Contracts, status codes, business rules, negative/boundary cases | 32 |
 | Database | JDBC + SQL | Integrity invariants, schema constraints, ETL source-to-target reconciliation | 7 (13 integrity rules + 11 constraint cases data-driven) |
-| UI / E2E | Selenium WebDriver, TestNG, Page Object Model | Critical user journeys, role-based UI, error messaging | 17 |
+| UI / E2E | Selenium WebDriver, TestNG, Page Object Model | Critical user journeys, role-based UI, error messaging | 18 |
 | Manual / exploratory | Charters, Postman | Usability, real pharmacist workflows, unexpected behaviour | per sprint |
 
 Design principles:

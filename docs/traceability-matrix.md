@@ -13,7 +13,7 @@ Each user story maps to its test cases ([test-cases.csv](test-cases.csv)) and to
 | **RX-107** Pickup / point of sale | Sale = quantity × unit price; payment method recorded; amount shown before completing | TC-RX-001, TC-UI-RX-001 | `PrescriptionApiTest`, `PrescriptionWorkflowUiTest` | API, UI, DB |
 | **RX-108** Allergy screening (DUR) | Prescription refused when drug class matches a documented allergy | TC-RX-002, TC-UI-RX-003 | `PrescriptionApiTest`, `PrescriptionWorkflowUiTest` | API, UI, DB |
 | **RX-109** Controlled substances | Schedule II prescriptions cannot carry refills | TC-RX-003 | `PrescriptionApiTest` | API, DB |
-| **RX-110** Refills | Refill re-queues as NEW, decrements refills, needs re-verification; none when 0 remain | TC-RX-008/009 | `PrescriptionApiTest` | API, DB |
+| **RX-110** Refills | Refill re-queues as NEW, decrements refills, needs re-verification; none when 0 remain | TC-RX-008/009, TC-UI-RX-007 | `PrescriptionApiTest`, `PrescriptionWorkflowUiTest` | API, UI, DB |
 | **RX-111** Inventory receiving & low stock | Receipts positive only; never negative; RECEIVE ledger row; low-stock list and filter | TC-INV-001…006, TC-UI-INV-001…003 | `InventoryApiTest`, `InventoryUiTest` | API, UI, DB |
 | **RX-112** Daily sales ETL | Summary equals source per day & payment method; idempotent; incremental | TC-ETL-001…004 | `DailySalesEtlTest` | API, DB |
 | **RX-113** Audit trail & data integrity | Every status change audited; ledger reconciles; schema rejects invalid data; passwords hashed | TC-DB-001/003 | `DataIntegrityTest`, `DatabaseConstraintTest` | DB |

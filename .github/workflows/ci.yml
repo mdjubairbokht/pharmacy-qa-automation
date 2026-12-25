@@ -28,7 +28,7 @@ permissions:
   checks: write
 
 env:
-  JAVA_VERSION: "25"
+  JAVA_VERSION: "17"
   DB_URL: jdbc:postgresql://localhost:5432/pharmacy
   DB_USER: pharmacy
   DB_PASSWORD: pharmacy
@@ -38,9 +38,9 @@ jobs:
     name: Build app + compile framework
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
@@ -84,9 +84,9 @@ jobs:
           --health-interval 5s --health-timeout 5s --health-retries 12
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
@@ -155,8 +155,8 @@ jobs:
           --health-cmd "pg_isready -U pharmacy -d pharmacy"
           --health-interval 5s --health-timeout 5s --health-retries 12
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
@@ -189,8 +189,8 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}

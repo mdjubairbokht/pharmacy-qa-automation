@@ -37,6 +37,7 @@ TC-UI-RX-003,RX-108,Allergy conflict in the form,Patient safety,UI+DB,Critical,P
 TC-UI-RX-004,RX-106,Insufficient stock message,Negative,UI,High,VERIFIED albuterol Rx for 40,"Click Fill","Error toast 'Insufficient inventory'; stays VERIFIED",Automated,PrescriptionWorkflowUiTest.insufficientStockShowsError
 TC-UI-RX-005,RX-104,Cancel through the UI,Functional,UI+DB,Medium,NEW Rx,"Cancel | enter reason | confirm","CANCELLED; reason stored in DB",Automated,PrescriptionWorkflowUiTest.cancelPrescriptionThroughUi
 TC-UI-RX-006,RX-104,Status filter in the UI,Functional,UI,Low,FILLED Rx,"Filter FILLED","Only FILLED rows",Automated,PrescriptionWorkflowUiTest.statusFilterWorks
+TC-UI-RX-007,RX-110,Refill through the UI,Functional,UI+DB,High,PICKED_UP Rx with 2 refills,"Filter PICKED_UP | click Refill | filter NEW","Moves to NEW with 1 refill left; DB refills_remaining 1; verified_by cleared",Automated,PrescriptionWorkflowUiTest.refillThroughUi
 TC-INV-001,RX-111,Drug catalog well-formed,Functional,API,Medium,None,"GET /api/drugs","All NDCs 5-4-2; oxycodone schedule 2",Automated,InventoryApiTest.drugCatalogIsWellFormed
 TC-INV-002,RX-111,Low-stock report,Functional,API+DB,High,Albuterol below reorder level,"GET /api/inventory/low-stock","Albuterol listed; all lowStock; count = DB",Automated,InventoryApiTest.lowStockReport
 TC-INV-003,RX-111,Receive stock,Functional,API+DB,High,None,"POST adjustment RECEIVE 250","On-hand +250 in API and DB; RECEIVE ledger row with user and reference",Automated,InventoryApiTest.receiveStockIncreasesOnHand

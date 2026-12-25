@@ -1,7 +1,7 @@
 # RxCare Pharmacy — Software QA Automation Framework
 
 [![CI](https://github.com/mdjubairbokht/pharmacy-qa-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/mdjubairbokht/pharmacy-qa-automation/actions/workflows/ci.yml)
-![Java](https://img.shields.io/badge/Java-25-ED8B00?logo=openjdk&logoColor=white)
+![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
 ![Selenium](https://img.shields.io/badge/Selenium-4-43B02A?logo=selenium&logoColor=white)
 ![TestNG](https://img.shields.io/badge/TestNG-7-FF7F00)
 ![REST Assured](https://img.shields.io/badge/REST%20Assured-5-2E7D32)
@@ -9,7 +9,7 @@
 ![Allure](https://img.shields.io/badge/Report-Allure-FF6B6B)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
-> **At a glance:** 108 automated test executions across UI, API and database layers · all passing in CI · full pipeline (build → parallel API / DB / UI suites → Postman → Allure report) in about **2 minutes** on every push.
+> **At a glance:** 109 automated test executions across UI, API and database layers · all passing in CI · full pipeline (build → parallel API / DB / UI suites → Postman → Allure report) in about **2 minutes** on every push.
 
 | | |
 |---|---|
@@ -17,7 +17,7 @@
 | **API automation** | REST Assured, JSON Schema validation, data-driven negative & boundary tests, Postman/Newman |
 | **Database testing** | SQL integrity checks, schema-constraint tests, ETL source-to-target reconciliation |
 | **CI/CD** | GitHub Actions (parallel matrix), Jenkins pipeline, Azure DevOps pipeline, Docker Compose |
-| **QA process** | Test strategy, 59 test cases, requirements traceability, defect reporting, exploratory charters |
+| **QA process** | Test strategy, 60 test cases, requirements traceability, defect reporting, exploratory charters |
 
 ### Results
 
@@ -25,7 +25,7 @@
 |---|---|---|
 | API (REST Assured) | 59 | ✅ all passing |
 | Database (SQL / JDBC / ETL) | 29 | ✅ all passing |
-| UI (Selenium + TestNG) | 20 | ✅ all passing |
+| UI (Selenium + TestNG) | 21 | ✅ all passing |
 
 ### Screenshots
 
@@ -59,7 +59,7 @@ The repository includes its own system under test, **RxCare Pharmacy**: a Spring
 
 ```mermaid
 flowchart LR
-    subgraph QA["qa-automation (Java 25 · TestNG)"]
+    subgraph QA["qa-automation (Java 17 · TestNG)"]
         UI["UI tests<br/>Selenium WebDriver + POM"]
         API["API tests<br/>REST Assured + JSON Schema"]
         DB["DB tests<br/>JDBC + SQL · ETL checks"]
@@ -82,7 +82,7 @@ flowchart LR
 | Responsibility | Where it lives |
 |---|---|
 | Requirement analysis & test planning | [`docs/test-strategy.md`](docs/test-strategy.md), [`docs/traceability-matrix.md`](docs/traceability-matrix.md) |
-| Test case design (SpiraTeam/JIRA import-ready) | [`docs/test-cases.csv`](docs/test-cases.csv) — 56 automated + 3 manual cases, each linked to a story |
+| Test case design (SpiraTeam/JIRA import-ready) | [`docs/test-cases.csv`](docs/test-cases.csv) — 57 automated + 3 manual cases, each linked to a story |
 | Selenium WebDriver + TestNG + POM framework | [`qa-automation/src/main/java/com/rxcare/qa/pages`](qa-automation/src/main/java/com/rxcare/qa/pages), [`driver`](qa-automation/src/main/java/com/rxcare/qa/driver) |
 | Data-driven testing | TestNG `@DataProvider` fed by CSV/JSON in [`src/test/resources/testdata`](qa-automation/src/test/resources/testdata) |
 | REST API testing (REST Assured, Postman) | [`tests/api`](qa-automation/src/test/java/com/rxcare/qa/tests/api), [`postman/`](postman) |
@@ -96,7 +96,7 @@ flowchart LR
 
 ## Tech stack
 
-Java 25 · Maven · Selenium 4 · TestNG 7 · REST Assured 5 · JSON Schema Validator · PostgreSQL 16 · JDBC · Allure 2 · SLF4J · Spring Boot 3.5 (SUT) · Docker Compose · Postman/Newman · GitHub Actions · Jenkins · Azure DevOps
+Java 17 · Maven · Selenium 4 · TestNG 7 · REST Assured 5 · JSON Schema Validator · PostgreSQL 16 · JDBC · Allure 2 · SLF4J · Spring Boot 3.5 (SUT) · Docker Compose · Postman/Newman · GitHub Actions · Jenkins · Azure DevOps
 
 ## Project structure
 
@@ -128,7 +128,7 @@ pharmacy-qa-automation/
 
 ## Run locally
 
-**Prerequisites:** JDK 25+, Maven 3.9+, Docker, Google Chrome.
+**Prerequisites:** JDK 17+, Maven 3.9+, Docker, Google Chrome.
 
 ```bash
 # 1. Start PostgreSQL + the app (http://localhost:8080)
@@ -200,8 +200,37 @@ mvn -f qa-automation/pom.xml test -Dsuite=ui -Denv=docker
 |---|---|---|---|
 | API | `AuthApiTest`, `PatientApiTest`, `PrescriptionApiTest`, `InventoryApiTest`, `SystemApiTest` | 32 | Contracts, business rules, negative & boundary data |
 | DB | `DataIntegrityTest`, `DatabaseConstraintTest`, `DailySalesEtlTest` | 7 (29 executions with data providers) | Integrity, constraints, ETL |
-| UI | `LoginUiTest`, `PatientUiTest`, `PrescriptionWorkflowUiTest`, `InventoryUiTest` | 17 | Critical journeys, role-based UI, E2E |
+| UI | `LoginUiTest`, `PatientUiTest`, `PrescriptionWorkflowUiTest`, `InventoryUiTest` | 18 | Critical journeys, role-based UI, E2E |
+
+## Recent updates
+
+| Date | Change |
+|---|---|
+| Dec 2026 | Java version aligned to 17 across README, CI, Jenkins and Docker; GitHub Actions updated to checkout/setup-java v5 |
+| Dec 2026 | Docs and test counts updated for the refill UI test; added this changelog and roadmap |
+| Nov 2026 | New UI test: prescription refill workflow (TC-UI-RX-007), checked in the UI and the database |
+| Nov 2026 | Azure DevOps: failure screenshots published only for the UI job; pipeline indentation fix |
+| Nov 2026 | Postman collection and VS Code setup (recommended extensions, one-click tasks, DB connection, REST requests) |
+| Oct 2026 | CI fix: cancel UI test made robust when a status filter is active |
+| Oct 2026 | Initial release v1.0: UI, API and database suites with GitHub Actions, Jenkins and Azure DevOps pipelines |
+
+Full history: [commits](https://github.com/mdjubairbokht/pharmacy-qa-automation/commits/main)
+
+## Roadmap
+
+- [x] Refill workflow covered in UI, API and database tests
+- [ ] Cross-browser UI runs in CI (Firefox alongside Chrome)
+- [ ] Dependabot for weekly dependency updates
+- [ ] More API edge cases (refill after cancel, invalid payment method, unknown NDC ledger)
+- [ ] Accessibility checks (axe-core) in the UI suite
+- [ ] Lightweight API performance test (k6)
+- [ ] Publish the Allure report to GitHub Pages
 
 ## License
 
-MIT — use it freely for learning and interviews.
+## Author
+
+**Jubair Bokht**: Senior Software QA Engineer
+GitHub: [@mdjubairbokht](https://github.com/mdjubairbokht)
+
+
